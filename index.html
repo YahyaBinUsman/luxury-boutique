@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLÉGANCE | Luxury Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --light: #f8f5f0;
+            --gray: #5a5a5a;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background: transparent;
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--light);
+            z-index: 1001;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--gold);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0 20px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--light);
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            background-color: var(--gold);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-icons a {
+            color: var(--light);
+            margin-left: 25px;
+            font-size: 18px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .header-icons a:hover {
+            color: var(--gold);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--gold);
+            color: var(--dark);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1601924994987-69e26d50dc26?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 96px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            max-width: 800px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.5s;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.8s;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--light);
+            padding: 18px 45px;
+            border: 2px solid var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 1.1s;
+        }
+        
+        .btn:hover {
+            background-color: var(--gold);
+            color: var(--dark);
+        }
+        
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--light);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeIn 1s forwards 1.5s;
+        }
+        
+        .hero-scroll::after {
+            content: '';
+            position: absolute;
+            width: 1px;
+            height: 60px;
+            background: var(--gold);
+            bottom: -70px;
+            left: 50%;
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 120px 40px;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .section-title h2 {
+            font-size: 42px;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 18px;
+            color: var(--gray);
+        }
+        
+        /* Featured Products */
+        .featured-products {
+            background: var(--light);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .product-card {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 5px 15px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-category {
+            color: var(--gold);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        
+        .product-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+        
+        .product-title:hover {
+            color: var(--gold);
+        }
+        
+        .product-price {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        /* Collections */
+        .collections {
+            background: url('https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .collections::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.85);
+            z-index: -1;
+        }
+        
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .collection-card {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+        
+        .collection-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+        }
+        
+        .collection-card:hover .collection-image {
+            transform: scale(1.05);
+        }
+        
+        .collection-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            transition: var(--transition);
+        }
+        
+        .collection-title {
+            font-size: 28px;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+        
+        .collection-card:hover .collection-title {
+            color: var(--gold);
+        }
+        
+        .collection-link {
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .collection-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        .collection-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: var(--light);
+        }
+        
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial-slide {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .testimonial-content {
+            font-size: 22px;
+            font-style: italic;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .testimonial-content::before,
+.testimonial-content::after {
+    content: "";
+    font-size: 80px;
+    position: absolute;
+    color: var(--gold);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+}
+
+        
+        .testimonial-content::before {
+            top: -40px;
+            left: -30px;
+        }
+        
+        .testimonial-content::after {
+            bottom: -80px;
+            right: -30px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .author-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .author-title {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* Lookbook */
+        .lookbook {
+            background: var(--dark);
+            color: white;
+        }
+        
+        .lookbook-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .lookbook-item {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+        }
+        
+        .lookbook-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+        }
+        
+        .lookbook-item:hover .lookbook-image {
+            transform: scale(1.05);
+        }
+        
+        .lookbook-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            background: rgba(10, 10, 10, 0.4);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .lookbook-item:hover .lookbook-overlay {
+            opacity: 1;
+        }
+        
+        .lookbook-title {
+            font-size: 32px;
+            margin-bottom: 20px;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+        
+        .lookbook-item:hover .lookbook-title {
+            transform: translateY(0);
+        }
+        
+        .lookbook-desc {
+            margin-bottom: 30px;
+            max-width: 400px;
+            transform: translateY(30px);
+            transition: var(--transition);
+            transition-delay: 0.1s;
+        }
+        
+        .lookbook-item:hover .lookbook-desc {
+            transform: translateY(0);
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover;
+            color: white;
+            text-align: center;
+        }
+        
+        .newsletter-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .newsletter h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 20px;
+            border: none;
+            font-size: 16px;
+        }
+        
+        .newsletter-form button {
+            background: var(--gold);
+            color: var(--dark);
+            border: none;
+            padding: 0 40px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .newsletter-form button:hover {
+            background: #e6c449;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 80px 40px 40px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto 60px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+        
+        .footer-contact p {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: #aaa;
+        }
+        
+        .footer-contact i {
+            color: var(--gold);
+            margin-right: 15px;
+            min-width: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid #444;
+            color: #aaa;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #222;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 72px;
+            }
+            
+            .collections-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 20px;
+            }
+            
+            .hero h1 {
+                font-size: 48px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section {
+                padding: 80px 20px;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .collections-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .lookbook-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .lookbook-item {
+                height: 400px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input,
+            .newsletter-form button {
+                width: 100%;
+                padding: 15px;
+            }
+            
+            .newsletter-form button {
+                margin-top: 10px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-crown"></i>
+                ÉLÉGANCE
+            </a>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Collections</a></li>
+                <li><a href="#">Boutique</a></li>
+                <li><a href="#">Lookbook</a></li>
+                <li><a href="#">Journal</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">2</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Crafting Timeless Luxury</h1>
+            <p>Discover our exclusive collection of handcrafted pieces designed for the discerning connoisseur. Where elegance meets exceptional craftsmanship.</p>
+            <a href="#" class="btn">Explore Collection</a>
+        </div>
+        <div class="hero-scroll">Scroll to Discover</div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section featured-products">
+        <div class="section-title">
+            <h2>Curated Selections</h2>
+            <p>Handpicked luxury items that define elegance and sophistication</p>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Luxury Watch">
+                    <div class="product-badge">New</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Timepieces</div>
+                    <h3 class="product-title">Heritage Chronograph</h3>
+                    <div class="product-price">$4,200</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=928&q=80" alt="Leather Bag">
+                    <div class="product-badge">Limited</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Accessories</div>
+                    <h3 class="product-title">Artisan Leather Tote</h3>
+                    <div class="product-price">$1,850</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Fine Jewelry">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Jewelry</div>
+                    <h3 class="product-title">Diamond Eternity Band</h3>
+                    <div class="product-price">$9,500</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections -->
+    <section class="section collections">
+        <div class="section-title">
+            <h2>Signature Collections</h2>
+            <p>Explore our exclusive lines crafted with unparalleled attention to detail</p>
+        </div>
+        <div class="collections-grid">
+            <div class="collection-card">
+                <div class="collection-image" style="background-image: url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80');"></div>
+                <div class="collection-overlay">
+                    <h3 class="collection-title">Haute Horlogerie</h3>
+                    <a href="#" class="collection-link">Discover Timepieces</a>
+                </div>
+            </div>
+            <div class="collection-card">
+                <div class="collection-image" style="background-image: url('data:image/jpeg;base64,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');"></div>
+                <div class="collection-overlay">
+                    <h3 class="collection-title">Leather Atelier</h3>
+                    <a href="#" class="collection-link">Explore Accessories</a>
+                </div>
+            </div>
+            <div class="collection-card">
+                <div class="collection-image" style="background-image: url('https://images.unsplash.com/photo-1617117811969-97f441511dee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');"></div>
+                <div class="collection-overlay">
+                    <h3 class="collection-title">Fine Jewelry</h3>
+                    <a href="#" class="collection-link">View Collection</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="section-title">
+            <h2>Client Testimonials</h2>
+            <p>Discover why discerning clients choose ÉLÉGANCE</p>
+        </div>
+        <div class="testimonials-container">
+            <div class="testimonial-slide">
+                <div class="testimonial-content">
+                    "The attention to detail and craftsmanship is unparalleled. Each piece tells a story of heritage and excellence that truly sets ÉLÉGANCE apart in the world of luxury."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-image">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Client">
+                    </div>
+                    <div class="author-name">Amelia Richardson</div>
+                    <div class="author-title">Art Collector</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lookbook -->
+    <section class="section lookbook">
+        <div class="section-title">
+            <h2>Autumn Lookbook</h2>
+            <p>Discover the season's most coveted pieces styled to perfection</p>
+        </div>
+        <div class="lookbook-grid">
+            <div class="lookbook-item">
+                <div class="lookbook-image" style="background-image: url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80');"></div>
+                <div class="lookbook-overlay">
+                    <h3 class="lookbook-title">Urban Sophistication</h3>
+                    <p class="lookbook-desc">Modern elegance for the cityscape with timeless accessories</p>
+                    <a href="#" class="btn">View Collection</a>
+                </div>
+            </div>
+            <div class="lookbook-item">
+                <div class="lookbook-image" style="background-image: url('https://images.unsplash.com/photo-1506634572416-48cdfe530110?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=685&q=80');"></div>
+                <div class="lookbook-overlay">
+                    <h3 class="lookbook-title">Evening Opulence</h3>
+                    <p class="lookbook-desc">Statement pieces for the most exclusive gatherings</p>
+                    <a href="#" class="btn">Discover Jewelry</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section newsletter">
+        <div class="newsletter-container">
+            <h2>Join Our World</h2>
+            <p>Subscribe to receive exclusive previews, private event invitations, and special offers</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>ÉLÉGANCE</h3>
+                <p style="color: #aaa; margin-bottom: 20px;">Crafting timeless luxury since 1987. Each piece tells a story of exceptional craftsmanship and heritage.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Collections</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Timepieces</a></li>
+                    <li><a href="#">Fine Jewelry</a></li>
+                    <li><a href="#">Leather Goods</a></li>
+                    <li><a href="#">Home Accents</a></li>
+                    <li><a href="#">Limited Editions</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Personal Shopping</a></li>
+                    <li><a href="#">Bespoke Services</a></li>
+                    <li><a href="#">Care & Repair</a></li>
+                    <li><a href="#">Authenticity Guarantee</a></li>
+                    <li><a href="#">Worldwide Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <div class="footer-contact">
+                    <p><i class="fas fa-map-marker-alt"></i> 777 Avenue Montaigne, 75008 Paris</p>
+                    <p><i class="fas fa-phone"></i> +1 (888) 888-8888</p>
+                    <p><i class="fas fa-envelope"></i> contact@elegance.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sat: 10AM - 8PM</p>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 ÉLÉGANCE. All rights reserved. Crafted with excellence in France.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements to animate
+            const elements = document.querySelectorAll('.product-card, .collection-card, .lookbook-item');
+            
+            // Function to check if element is in viewport
+            function isInViewport(element) {
+                const rect = element.getBoundingClientRect();
+                return (
+                    rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.75
+                );
+            }
+            
+            // Function to handle scroll animation
+            function handleScroll() {
+    elements.forEach(element => {
+        if (isInViewport(element)) { // <-- Added missing )
+            element.style.opacity = "1";
+            element.style.transform = "translateY(0)";
+        }
+    });
+}
+
+            
+            // Set initial styles
+            elements.forEach(element => {
+                element.style.opacity = "0";
+                element.style.transform = "translateY(30px)";
+                element.style.transition = "all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1)";
+            });
+            
+            // Add event listener
+            window.addEventListener('scroll', handleScroll);
+            
+            // Initial check
+            handleScroll();
+        });
+    </script>
+</body>
+</html>
